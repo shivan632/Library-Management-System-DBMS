@@ -1,0 +1,110 @@
+erDiagram
+    MEMBERS ||--o| STUDENT_MEMBERS : "is_a (disjoint)"
+    MEMBERS ||--o| FACULTY_MEMBERS : "is_a (disjoint)"
+    CATEGORIES ||--|{ BOOKS : "classifies"
+    PUBLISHERS ||--|{ BOOKS : "publishes"
+    BOOKS ||--|{ BOOK_AUTHORS : "written_by"
+    AUTHORS ||--|{ BOOK_AUTHORS : "writes"
+    BOOKS ||--o{ BOOK_ISSUES : "loaned_in"
+    MEMBERS ||--o{ BOOK_ISSUES : "borrows"
+    BOOKS ||--o{ RESERVATIONS : "reserved_for"
+    MEMBERS ||--o{ RESERVATIONS : "places"
+    BOOK_ISSUES ||--o{ FINES : "incurs"
+    MEMBERS ||--o{ FINES : "owes"
+
+    MEMBERS {
+        int member_id PK
+        varchar full_name
+        varchar email UK
+        varchar phone
+        enum member_type
+        int max_books_allowed
+        date join_date
+        date membership_expiry
+        enum status
+    }
+    STUDENT_MEMBERS {
+        int member_id PK,FK
+        varchar enrollment_no UK
+        varchar program
+        tinyint semester
+    }
+    FACULTY_MEMBERS {
+        int member_id PK,FK
+        varchar employee_code UK
+        varchar department
+        varchar designation
+    }
+    CATEGORIES {
+        int category_id PK
+        varchar category_name UK
+        varchar aisle_location
+        varchar description
+    }
+    PUBLISHERS {
+        int publisher_id PK
+        varchar publisher_name UK
+        varchar country
+        varchar contact_email
+    }
+    AUTHORS {
+        int author_id PK
+        varchar first_name
+        varchar last_name
+        varchar nationality
+        smallint birth_year
+    }
+    BOOKS {
+        int book_id PK
+        varchar isbn UK
+        varchar title
+        int category_id FK
+        int publisher_id FK
+        smallint publication_year
+        varchar edition
+        varchar shelf_code
+        int total_copies
+        int available_copies
+        decimal unit_price
+    }
+    BOOK_AUTHORS {
+        int book_id PK,FK
+        int author_id PK,FK
+        enum author_role
+    }
+    BOOK_ISSUES {
+        int issue_id PK
+        int book_id FK
+        int member_id FK
+        date issue_date
+        date due_date
+        date return_date
+        enum issue_status
+    }
+    RESERVATIONS {
+        int reservation_id PK
+        int book_id FK
+        int member_id FK
+        date reservation_date
+        date expiry_date
+        enum reservation_status
+    }
+    FINES {
+        int fine_id PK
+        int issue_id FK
+        int member_id FK
+        decimal fine_amount
+        enum fine_reason
+        enum paid_status
+        date assessed_date
+        date paid_date
+    }
+    LIBRARY_AUDIT_LOG {
+        int log_id PK
+        varchar table_name
+        enum action_type
+        int record_id
+        int member_id
+        varchar details
+        timestamp changed_at
+    }
